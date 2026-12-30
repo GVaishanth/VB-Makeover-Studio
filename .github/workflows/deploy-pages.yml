@@ -1,0 +1,50 @@
+# Deploy the static site (index.html + assets/) to GitHub Pages.
+#
+# There is no build step: the website is plain HTML/CSS/images.
+# One-time setup in the repository (done by the repo owner, not by this file):
+#   Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+# Asset paths in index.html are relative, so the site also works under the
+# repository sub-path (https://<owner>.github.io/vb-makeover-studio/).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Stage website files
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r assets _site/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
