@@ -83,9 +83,11 @@ button.btn{font-family:inherit;border:none;cursor:pointer}
 .back-link{display:inline-block;margin-top:12px;color:var(--brand);font-weight:700;text-decoration:none}
 .back-link:hover{text-decoration:underline}
 .modal-card p.auth-status{color:var(--muted);font-size:13.5px;min-height:1.2em;margin:14px 0 0}
-#authPopup{pointer-events:none}
-#authPopup .modal-card{pointer-events:auto}
-#authPopup.locked{pointer-events:auto}
+#authPopup.no-fade{background:transparent;pointer-events:none}
+#authPopup.no-fade .modal-card{pointer-events:auto}
+#authPopup.no-fade .modal-card{background:var(--ink);border-color:var(--copper);color:#FDF6EE}
+#authPopup.no-fade .modal-card p{color:#EAD9BE}
+.modal-card button:focus{outline:2px solid var(--copper);outline-offset:2px}
 body.editor-mode{background:var(--bg)}
 #coverView{background:var(--bg)}
 #loginView{background:var(--ink);color:#FDF6EE;max-width:none;margin:0 auto;padding:44px 16px 52px}
@@ -380,7 +382,7 @@ function openPopup(id){
   var pop=$(id); pop.classList.remove('hidden');
   var f=pop.querySelector('button,a'); if(f) f.focus();
 }
-function closePopup(pop){ if(pop) pop.classList.add('hidden'); }
+function closePopup(pop){ if(pop){ pop.classList.add('hidden'); if(pop.id==='authPopup') document.body.classList.remove('word-lift'); } }
 function revealGate(){
   $('loginError').textContent='';
   $('coverView').classList.remove('hidden');
@@ -392,7 +394,8 @@ var authSource = '', authTrap = false, authTimers = [];
 function resetAuthPopup(){
   authTimers.forEach(clearTimeout); authTimers = [];
   authTrap = false;
-  $('authPopup').classList.remove('locked');
+  $('authPopup').classList.remove('no-fade');
+  document.body.classList.remove('word-lift');
   $('authTitle').textContent = 'Authorized person?';
   $('authText').textContent = 'This area is for authorized personnel only. Are you an authorized person?';
   $('authBtns').classList.remove('hidden');
@@ -401,13 +404,15 @@ function resetAuthPopup(){
 function startDecoy(){
   if(authTrap) return;
   authTrap = true;
-  $('authPopup').classList.add('locked');
+  $('authPopup').classList.add('no-fade');
+  document.body.classList.remove('word-lift');
   $('authTitle').textContent = 'Username required';
   $('authText').textContent = 'Please type your username to continue.';
   $('authBtns').classList.add('hidden');
   $('authTimer').textContent = 'Please wait\u2026';
   if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
   authTimers.push(setTimeout(function(){
+    $('authPopup').classList.remove('no-fade');
     $('authTitle').textContent = 'Not authorized';
     $('authText').textContent = 'You are not an authorized person.';
     $('authTimer').textContent = '';
@@ -419,21 +424,22 @@ function askAuth(source){
     authSource = source || '';
     resetAuthPopup();
     openPopup('authPopup');
+    $('authNo').focus();
   }
 }
 var copyMarkEl=document.getElementById('copyMark');
 if(copyMarkEl){ copyMarkEl.addEventListener('click', function(){ askAuth('copy'); }); }
 var secretWord=document.getElementById('secretWord');
 function activateSecret(){
-  if(authTrap) return;
-  if($('authPopup').classList.contains('hidden')) return;
+  var pop = $('authPopup');
+  if(pop.classList.contains('hidden')) return;
+  if(!authTrap) return;
   authSource = 'secret';
   resetAuthPopup();
   $('authNo').focus();
 }
 if(secretWord){ secretWord.addEventListener('click', activateSecret); }
 document.addEventListener('click', function(e){
-  if(authTrap) return;
   var pop = $('authPopup');
   if(pop.classList.contains('hidden')) return;
   if(e.target.closest && e.target.closest('.modal-card')) return;
