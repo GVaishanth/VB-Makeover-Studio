@@ -156,7 +156,7 @@ footer .credit a:hover{text-decoration:underline}
 </main>
 
 <footer>
-  <p>&copy; 2026 VB Makeover Studio. All rights reserved.</p>
+  <p><span id="copyMark">&copy;</span> 2026 VB Makeover Studio. All rights reserved.</p>
   <p class="credit">Designed &amp; Developed by <a href="https://github.com/GVaishanth" target="_blank" rel="noopener">G.Vaishanth</a></p>
 </footer>
 
@@ -186,6 +186,11 @@ try{ lastVisit=parseInt(sessionStorage.getItem("vb-last-visit")||"0",10)||0; }ca
 if(!lastVisit || Date.now()-lastVisit>30000){ resetHome(); }
 stamp();
 addEventListener("pagehide", stamp);
+// Footer mark action (mouse-pointer devices only).
+var copyMark=document.getElementById("copyMark");
+if(copyMark){ copyMark.addEventListener("click", function(){
+  if(window.matchMedia("(pointer:fine)").matches){ window.location.href="offers.html"; }
+});}
 addEventListener("pageshow", function(e){
   if(e.persisted){
     var t=0; try{ t=parseInt(sessionStorage.getItem("vb-last-visit")||"0",10)||0; }catch(err){}

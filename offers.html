@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special Offers | VB Makeover Studio</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Seasonal offers and little treats from VB Makeover Studio, Kovilambakkam. Ask us on WhatsApp for the latest offers.">
+<meta name="theme-color" content="#5C3D2E">
+<link rel="icon" type="image/webp" href="assets/logo.webp">
+<style>
+:root{--bg:#FDF6EE;--bg2:#FAF0E4;--surface:#FEFCF8;--ink:#5C3D2E;--mid:#7B5B4C;--muted:#8B7355;--copper:#B8865C;--brand:#8B6914;--line:#E8D5C0;--wa:#128C4B;--wa-bg:#EAF9F0}
+*{box-sizing:border-box}
+html{background:var(--ink)}body{margin:0;background:var(--ink);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55}
+.hidden{display:none!important}
+.wrap{max-width:440px;margin:8vh auto;padding:0 16px;text-align:center}
+.lock-badge{width:64px;height:64px;margin:0 auto;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.lock-badge svg{width:30px;height:30px;fill:#FDF6EE}
+.wrap h1{font-family:Georgia,"Times New Roman",serif;font-size:28px;margin:14px 0 8px}
+.muted{color:var(--mid);font-size:14px}
+.tiny{color:var(--muted);font-size:12.5px;margin-top:16px}
+.tiny a{color:var(--brand)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;text-align:left;margin-top:18px}
+.card label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+.input-wrap{position:relative}
+.input-wrap input{padding-right:64px}
+.toggle-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:var(--brand);padding:6px 8px;font-size:13px}
+.caps{color:#B3261E;font-size:12.5px;font-weight:600;margin:6px 0 0;min-height:1em}
+input[type=password],input[type=search],input[type=text].price-input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:15px;font-family:inherit}
+input:focus{outline:2px solid var(--copper);outline-offset:1px}
+button{font-family:inherit;font-weight:700;font-size:14.5px;border-radius:999px;padding:10px 20px;border:1px solid var(--ink);background:var(--ink);color:#FDF6EE;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.secondary{background:transparent;color:var(--ink)}
+button.primary{width:100%}
+.error{color:#B3261E;font-size:14px;font-weight:600;margin:12px 0 0;min-height:1.2em}
+.bar{position:sticky;top:0;z-index:5;background:rgba(253,246,238,.97);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px}
+.bar .who{font-size:13px;margin-left:8px}
+.bar .spacer{flex:1}
+.bar input[type=search]{width:220px}
+main{max-width:880px;margin:0 auto;padding:18px 16px 90px}
+details.cat{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+details.cat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;min-height:52px;font-family:Georgia,serif;font-size:18px;font-weight:600;background:var(--ink);color:#FDF6EE}
+details.cat summary::-webkit-details-marker{display:none}
+details.cat summary .count{font-family:inherit;font-size:13px;font-weight:500;color:#EAD9BE;margin-left:auto}
+.rows{padding:2px 16px 12px}
+.svc-row{display:grid;grid-template-columns:1fr 130px 130px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #F3E7D7}
+.svc-row:first-child{border-top:none}
+.svc-name{min-width:0}
+.price-field{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.price-field input{text-align:right}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;z-index:5}
+.savebar .status{flex:1;min-width:220px;font-size:14px;font-weight:600}
+.status.ok{color:var(--wa)}
+.status.err{color:#B3261E}
+@media (max-width:640px){
+  .svc-row{grid-template-columns:1fr 104px 104px;gap:8px}
+  .bar input[type=search]{width:100%}
+  .bar .spacer{display:none}
+}
+.offer-hero{text-align:center;padding:56px 20px 8px}
+.offer-hero img{width:84px;height:auto}
+.offer-hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.9rem,6vw,2.6rem);margin:14px 0 8px}
+.offer-sub{color:var(--mid);max-width:560px;margin:0 auto}
+.offers{max-width:880px;margin:0 auto;padding:26px 16px}
+.offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.offer-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.offer-card .leaf{width:30px;height:23px}
+.offer-card h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;margin:10px 0 6px}
+.offer-card p{color:var(--mid);font-size:14.5px;margin:0}
+.offer-cta{text-align:center;padding:6px 16px 40px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px;font-size:15px;margin:4px}
+.btn.primary{background:var(--copper);color:#fff}
+.btn.wa{background:var(--wa);color:#fff}
+.cover-footer{text-align:center;background:var(--ink);color:#EAD9BE;font-size:13px;padding:22px 16px 26px;border-top:3px solid var(--copper)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(26,15,8,.55);display:grid;place-items:center;padding:16px}
+.modal-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;max-width:440px;width:100%;text-align:center;padding:28px 24px 24px}
+.modal-card h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;margin:0 0 10px}
+.modal-card p{color:var(--mid);margin:0 0 20px}
+.modal-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.secondary-btn{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button.btn{font-family:inherit;border:none;cursor:pointer}
+.back-link{display:inline-block;margin-top:12px;color:var(--brand);font-weight:700;text-decoration:none}
+.back-link:hover{text-decoration:underline}
+.modal-card p.auth-status{color:var(--muted);font-size:13.5px;min-height:1.2em;margin:14px 0 0}
+#authPopup{pointer-events:none}
+#authPopup .modal-card{pointer-events:auto}
+#authPopup.locked{pointer-events:auto}
+body.editor-mode{background:var(--bg)}
+#coverView{background:var(--bg)}
+#loginView{background:var(--ink);color:#FDF6EE;max-width:none;margin:0 auto;padding:44px 16px 52px}
+#loginView>*{max-width:440px;margin-left:auto;margin-right:auto}
+#loginView .lock-badge{background:var(--copper)}
+#loginView h1{color:#FDF6EE}
+#loginView .muted{color:#EAD9BE}
+#loginView .card{background:transparent;border-color:var(--copper);color:#FDF6EE}
+#loginView .card label{color:#FDF6EE}
+#loginView button.primary{background:var(--copper);border-color:var(--copper);color:#fff}
+#loginView .error,#loginView .caps{color:#FFB4A6}
+#loginView .tiny{color:#EAD9BE}
+#loginView .tiny a{color:var(--copper)}
+</style>
+</head>
+<body>
+
+<div id="coverView">
+  <section class="offer-hero">
+    <img src="assets/logo.webp" alt="VB Makeover Studio monogram" width="84" height="89">
+    <h1>Seasonal Offers</h1>
+    <p class="offer-sub">Little treats, <span id="secretWord">thoughtfully</span> put together for our customers. Our offers change with the season, so do ask us what is new today.</p>
+  </section>
+  <main class="offers">
+    <div class="offer-grid">
+      <div class="offer-card"><img class="leaf" src="assets/leaf.webp" alt="" width="30" height="23"><h2>Bridal Glow</h2><p>Complete bridal packages planned around your big day, at our studio or at your home.</p></div>
+      <div class="offer-card"><img class="leaf" src="assets/leaf.webp" alt="" width="30" height="23"><h2>Hair Care Rituals</h2><p>Spa days, smoothening, colour and cuts, all with our signature personal touch.</p></div>
+      <div class="offer-card"><img class="leaf" src="assets/leaf.webp" alt="" width="30" height="23"><h2>Saree Styling</h2><p>Pre pleating and draping help for weddings, receptions and festive days.</p></div>
+    </div>
+  </main>
+  <div class="offer-cta">
+    <button type="button" class="btn wa" id="askOffersBtn">Ask about offers</button>
+    <a class="btn primary" href="index.html#services">View our services</a>
+    <div><a class="back-link" href="index.html">Back to website</a></div>
+  </div>
+  <footer class="cover-footer"><span id="copyMark">&copy;</span> 2026 VB Makeover Studio. All rights reserved.</footer>
+</div>
+
+<div id="offerPopup" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
+  <div class="modal-card">
+    <h2 id="offerTitle">No offers right now</h2>
+    <p>We do not have any offers running at the moment. You can view our services and prices, or chat with us on WhatsApp and we will be happy to help.</p>
+    <div class="modal-btns">
+      <a class="btn primary" href="index.html#services">View Our Services</a>
+      <a class="btn wa" href="https://wa.me/917550161197?text=Hi%20VB%20Makeover%20Studio!%20I%27d%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <button type="button" class="btn secondary-btn" data-close>Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="authPopup" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal-card">
+    <h2 id="authTitle">Authorized person?</h2>
+    <p id="authText">This area is for authorized personnel only. Are you an authorized person?</p>
+    <div class="modal-btns" id="authBtns">
+      <button type="button" class="btn wa" id="authYes">Yes</button>
+      <button type="button" class="btn secondary-btn" id="authNo">No</button>
+    </div>
+    <p id="authTimer" class="auth-status" aria-live="polite"></p>
+  </div>
+</div>
+
+<div id="loginView" class="wrap hidden">
+  <div class="lock-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5a4 4 0 0 0-4 4H6v10h12V9h-2a4 4 0 0 0-4-4zm-2 4a2 2 0 1 1 4 0H10zm2 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></div>
+  <h1>Restricted access</h1>
+  <p class="muted">Authorized access only.</p>
+  <form id="loginForm" class="card">
+    <label for="tokenInput">Access code</label>
+    <div class="input-wrap">
+      <input id="tokenInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter access code" required>
+      <button type="button" id="toggleVis" class="toggle-btn" aria-label="Show access code">Show</button>
+    </div>
+    <p id="capsWarn" class="caps"></p>
+    <button type="submit" class="primary" id="loginBtn">Continue</button>
+    <p id="loginError" class="error" role="alert"></p>
+  </form>
+  <p class="tiny">Authorized personnel only.</p>
+</div>
+
+<div id="editorView" class="hidden">
+  <header class="bar">
+    <div><strong style="font-family:Georgia,serif;font-size:18px">Price Manager</strong></div>
+    <div class="spacer"></div>
+    <input id="search" type="search" placeholder="Search..." aria-label="Search">
+    <button id="logoutBtn" type="button" class="secondary">Sign out</button>
+  </header>
+  <main id="editorMain"></main>
+  <div class="savebar">
+    <span id="saveStatus" class="status">No unsaved changes</span>
+    <button id="saveBtn" type="button" disabled>Save prices to website</button>
+  </div>
+</div>
+
+<script>
+var OWNER = 'GVaishanth', REPO = 'VB-Makeover-Studio', BRANCH = 'main', FILE = 'index.html';
+var token = '', services = [], htmlCache = '', fileSha = '', idleTimer = null, loginAttempts = 0, cooldownTimer = null;
+function $(id){ return document.getElementById(id); }
+function decodeHtml(s){ var ta = document.createElement('textarea'); ta.innerHTML = s; return ta.value; }
+function escRegExp(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function inr(n){ return Number(n).toLocaleString('en-IN', {maximumFractionDigits: 2}); }
+function api(path, opts){
+  opts = opts || {};
+  opts.headers = Object.assign({Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}, opts.headers || {});
+  return fetch('https://api.github.com' + path, opts);
+}
+function b64decode(b64){
+  var bin = atob(b64.replace(/\n/g, ''));
+  var bytes = Uint8Array.from(bin, function(c){ return c.charCodeAt(0); });
+  return new TextDecoder().decode(bytes);
+}
+function b64encode(str){
+  var bytes = new TextEncoder().encode(str), bin = '', chunk = 0x8000;
+  for (var i = 0; i < bytes.length; i += chunk){ bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk)); }
+  return btoa(bin);
+}
+function priceVal(txt){ var v = txt.replace('₹', '').replace(/,/g, '').trim(); return v === '—' ? '' : v; }
+function parsePriceInput(v){
+  var s = String(v).trim().replace(/[₹,\s]/g, '');
+  if (s === '') return null;
+  var n = Number(s);
+  if (!isFinite(n) || n < 0) return NaN;
+  return n;
+}
+function priceSpan(n){ return n === null ? '<span class="price dim">—</span>' : '<span class="price">₹' + inr(n) + '</span>'; }
+function waUrl(name, cat, b, p){
+  var parts = [];
+  if (b !== null) parts.push('Branded ₹' + inr(b));
+  if (p !== null) parts.push('Premium ₹' + inr(p));
+  var msg = "Hi VB Makeover Studio! I'm interested in " + name + ' (' + cat + ').' + (parts.length ? ' (' + parts.join(', ') + ').' : '') + ' Please share more details and availability.';
+  return 'https://wa.me/917550161197?text=' + encodeURIComponent(msg);
+}
+function parseServices(html){
+  var out = [], segments = html.split('<details class="cat">');
+  segments.shift();
+  segments.forEach(function(seg){
+    var cm = seg.match(/<span class="cat-name">([^<]+)<\/span>/);
+    if (!cm) return;
+    var rows = [], re = /<div class="svc"><span class="svc-name">([^<]+)<\/span><span class="price[^"]*">([^<]+)<\/span><span class="price[^"]*">([^<]+)<\/span>/g, m;
+    while ((m = re.exec(seg)) !== null){
+      rows.push({catRaw: cm[1], cat: decodeHtml(cm[1]), nameRaw: m[1], name: decodeHtml(m[1]), origB: priceVal(m[2]), origP: priceVal(m[3])});
+    }
+    if (rows.length) out.push({cat: rows[0].cat, rows: rows});
+  });
+  return out;
+}
+function setStatus(msg, cls){ var s = $('saveStatus'); s.textContent = msg; s.className = 'status' + (cls ? ' ' + cls : ''); }
+function updateDirty(keepStatus){
+  var n = 0;
+  services.forEach(function(svc){ if (svc.bInput.value !== svc.origB || svc.pInput.value !== svc.origP) n++; });
+  $('saveBtn').disabled = n === 0;
+  if (keepStatus !== true){
+    if (n > 0) setStatus(n + (n === 1 ? ' service' : ' services') + ' with unsaved changes');
+    else setStatus('No unsaved changes');
+  }
+}
+function render(cats){
+  services = [];
+  var main = $('editorMain'); main.innerHTML = '';
+  cats.forEach(function(c){
+    var det = document.createElement('details'); det.className = 'cat'; det.open = true;
+    var sum = document.createElement('summary');
+    sum.textContent = c.cat;
+    var cnt = document.createElement('span'); cnt.className = 'count'; cnt.textContent = c.rows.length + ' services';
+    sum.appendChild(cnt); det.appendChild(sum);
+    var rowsDiv = document.createElement('div'); rowsDiv.className = 'rows';
+    c.rows.forEach(function(r){
+      var row = document.createElement('div'); row.className = 'svc-row';
+      var nm = document.createElement('span'); nm.className = 'svc-name'; nm.textContent = r.name;
+      function field(label, tier, val){
+        var lab = document.createElement('label'); lab.className = 'price-field';
+        var sp = document.createElement('span'); sp.textContent = label;
+        var inp = document.createElement('input'); inp.type = 'text'; inp.className = 'price-input'; inp.inputMode = 'numeric';
+        inp.value = val; inp.placeholder = '—'; inp.dataset.tier = tier;
+        inp.addEventListener('input', updateDirty);
+        lab.appendChild(sp); lab.appendChild(inp);
+        return inp;
+      }
+      var bIn = field('Branded ₹', 'b', r.origB), pIn = field('Premium ₹', 'p', r.origP);
+      row.appendChild(nm); row.appendChild(bIn.closest('label')); row.appendChild(pIn.closest('label'));
+      rowsDiv.appendChild(row);
+      services.push({cat: r.cat, catRaw: r.catRaw, name: r.name, nameRaw: r.nameRaw, origB: r.origB, origP: r.origP, bInput: bIn, pInput: pIn, rowEl: row, detEl: det});
+    });
+    det.appendChild(rowsDiv); main.appendChild(det);
+  });
+}
+function applySearch(){
+  var q = $('search').value.trim().toLowerCase(), main = $('editorMain');
+  if (!q){
+    services.forEach(function(s){ s.rowEl.style.display = ''; s.detEl.style.display = ''; s.detEl.open = true; });
+    return;
+  }
+  var visibleCats = {};
+  services.forEach(function(s){
+    var hit = (s.name + ' ' + s.cat).toLowerCase().indexOf(q) >= 0;
+    s.rowEl.style.display = hit ? '' : 'none';
+    if (hit){ visibleCats[s.cat] = true; s.detEl.open = true; }
+  });
+  Array.prototype.forEach.call(main.querySelectorAll('details.cat'), function(d){
+    var name = d.querySelector('summary').firstChild.textContent;
+    d.style.display = visibleCats[name] ? '' : 'none';
+  });
+}
+async function fetchIndex(){
+  var res = await api('/repos/' + OWNER + '/' + REPO + '/contents/' + FILE + '?ref=' + BRANCH);
+  if (!res.ok) throw new Error('Sign-in failed. Please try again.');
+  var data = await res.json();
+  fileSha = data.sha; htmlCache = b64decode(data.content);
+}
+async function loadEditor(){
+  await fetchIndex();
+  render(parseServices(htmlCache));
+  $('loginView').classList.add('hidden');
+  $('coverView').classList.add('hidden');
+  $('editorView').classList.remove('hidden');
+  document.body.classList.add('editor-mode');
+  updateDirty();
+}
+async function tryLogin(tok){
+  token = tok;
+  var res = await api('/repos/' + OWNER + '/' + REPO);
+  if (!res.ok) throw new Error('Sign-in failed. Please try again.');
+  var repo = await res.json();
+  if (repo.permissions && repo.permissions.push === false) throw new Error('Sign-in failed. Please try again.');
+  try { sessionStorage.setItem('vb-access', tok); } catch (e) {}
+  await loadEditor();
+  resetIdle();
+}
+function applyService(html, svc, b, p){
+  var pat = '(<span class="svc-name">' + escRegExp(svc.nameRaw) + '</span>)<span class="price[^"]*">[^<]*</span><span class="price[^"]*">[^<]*</span><a class="enq" href="[^"]*"';
+  var found = false;
+  var out = html.replace(new RegExp(pat), function(m, g1){
+    found = true;
+    return g1 + priceSpan(b) + priceSpan(p) + '<a class="enq" href="' + waUrl(svc.name, svc.cat, b, p) + '"';
+  });
+  if (!found) throw new Error('Could not find service on the page: ' + svc.name);
+  return out;
+}
+async function savePrices(){
+  var changed = services.filter(function(s){ return s.bInput.value !== s.origB || s.pInput.value !== s.origP; });
+  if (!changed.length) return;
+  $('saveBtn').disabled = true;
+  setStatus('Saving...');
+  try {
+    await fetchIndex();
+    var newHtml = htmlCache;
+    changed.forEach(function(svc){
+      var b = parsePriceInput(svc.bInput.value), p = parsePriceInput(svc.pInput.value);
+      if (isNaN(b) || isNaN(p)) throw new Error('Enter only numbers for prices (leave blank for not offered): ' + svc.name);
+      newHtml = applyService(newHtml, svc, b, p);
+    });
+    var res = await api('/repos/' + OWNER + '/' + REPO + '/contents/' + FILE, {
+      method: 'PUT',
+      body: JSON.stringify({message: 'Update service prices via admin panel', content: b64encode(newHtml), sha: fileSha, branch: BRANCH})
+    });
+    if (!res.ok){
+      throw new Error(res.status === 409 ? 'Something changed. Please save again.' : 'Save failed. Please try again.');
+    }
+    var saved = await res.json();
+    if (saved.content && saved.content.sha) fileSha = saved.content.sha;
+    htmlCache = newHtml;
+    changed.forEach(function(svc){ svc.origB = svc.bInput.value; svc.origP = svc.pInput.value; });
+    setStatus('Saved. Changes will appear shortly.', 'ok');
+  } catch (e) {
+    setStatus(e.message && e.message.indexOf('fetch') < 0 ? e.message : 'Save failed. Please try again.', 'err');
+  }
+  updateDirty(true);
+}
+function resetIdle(){
+  if ($('editorView').classList.contains('hidden')) return;
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(function(){
+    logout();
+    $('loginError').textContent = 'Session ended. Please sign in again.';
+  }, 20 * 60 * 1000);
+}
+['pointerdown','keydown','input','scroll'].forEach(function(ev){ window.addEventListener(ev, resetIdle, {passive:true}); });
+function logout(){
+  token = '';
+  clearTimeout(idleTimer);
+  if (cooldownTimer){ clearInterval(cooldownTimer); cooldownTimer = null; }
+  try { sessionStorage.removeItem('vb-access'); } catch (e) {}
+  $('editorView').classList.add('hidden');
+  $('coverView').classList.remove('hidden');
+  document.body.classList.remove('editor-mode');
+  $('tokenInput').value = '';
+  $('loginError').textContent = '';
+  $('loginBtn').disabled = false;
+  $('loginBtn').textContent = 'Continue';
+  loginAttempts = 0;
+}
+function openPopup(id){
+  var pop=$(id); pop.classList.remove('hidden');
+  var f=pop.querySelector('button,a'); if(f) f.focus();
+}
+function closePopup(pop){ if(pop) pop.classList.add('hidden'); }
+function revealGate(){
+  $('loginError').textContent='';
+  $('coverView').classList.remove('hidden');
+  $('loginView').classList.remove('hidden');
+  $('loginView').scrollIntoView();
+  $('tokenInput').focus();
+}
+var authSource = '', authTrap = false, authTimers = [];
+function resetAuthPopup(){
+  authTimers.forEach(clearTimeout); authTimers = [];
+  authTrap = false;
+  $('authPopup').classList.remove('locked');
+  $('authTitle').textContent = 'Authorized person?';
+  $('authText').textContent = 'This area is for authorized personnel only. Are you an authorized person?';
+  $('authBtns').classList.remove('hidden');
+  $('authTimer').textContent = '';
+}
+function startDecoy(){
+  if(authTrap) return;
+  authTrap = true;
+  $('authPopup').classList.add('locked');
+  $('authTitle').textContent = 'Username required';
+  $('authText').textContent = 'Please type your username to continue.';
+  $('authBtns').classList.add('hidden');
+  $('authTimer').textContent = 'Please wait\u2026';
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  authTimers.push(setTimeout(function(){
+    $('authTitle').textContent = 'Not authorized';
+    $('authText').textContent = 'You are not an authorized person.';
+    $('authTimer').textContent = '';
+    authTimers.push(setTimeout(function(){ window.location.href = 'index.html'; }, 1600));
+  }, 10000));
+}
+function askAuth(source){
+  if(window.matchMedia('(pointer:fine)').matches){
+    authSource = source || '';
+    resetAuthPopup();
+    openPopup('authPopup');
+  }
+}
+var copyMarkEl=document.getElementById('copyMark');
+if(copyMarkEl){ copyMarkEl.addEventListener('click', function(){ askAuth('copy'); }); }
+var secretWord=document.getElementById('secretWord');
+function activateSecret(){
+  if(authTrap) return;
+  if($('authPopup').classList.contains('hidden')) return;
+  authSource = 'secret';
+  resetAuthPopup();
+  $('authNo').focus();
+}
+if(secretWord){ secretWord.addEventListener('click', activateSecret); }
+document.addEventListener('click', function(e){
+  if(authTrap) return;
+  var pop = $('authPopup');
+  if(pop.classList.contains('hidden')) return;
+  if(e.target.closest && e.target.closest('.modal-card')) return;
+  if(!secretWord) return;
+  var r = secretWord.getBoundingClientRect();
+  if(e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom){
+    e.preventDefault(); e.stopPropagation();
+    activateSecret();
+  }
+}, true);
+$('authYes').addEventListener('click', startDecoy);
+$('authNo').addEventListener('click', function(){
+  var src = authSource;
+  closePopup($('authPopup'));
+  if(src === 'secret') revealGate();
+});
+$('askOffersBtn').addEventListener('click', function(){ openPopup('offerPopup'); });
+Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function(btn){
+  btn.addEventListener('click', function(){ closePopup(btn.closest('.modal')); });
+});
+Array.prototype.forEach.call(document.querySelectorAll('.modal'), function(m){
+  m.addEventListener('click', function(e){ if(e.target===m && !(m.id==='authPopup' && authTrap)) closePopup(m); });
+});
+addEventListener('keydown', function(e){
+  if(e.key==='Escape'){ Array.prototype.forEach.call(document.querySelectorAll('.modal:not(.hidden)'), function(m){ if(!(m.id==='authPopup' && authTrap)) closePopup(m); }); }
+});
+$('toggleVis').addEventListener('click', function(){
+  var inp = $('tokenInput');
+  var show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  this.textContent = show ? 'Hide' : 'Show';
+  this.setAttribute('aria-label', show ? 'Hide access code' : 'Show access code');
+  inp.focus();
+});
+$('tokenInput').addEventListener('keyup', function(e){
+  try { $('capsWarn').textContent = (e.getModifierState && e.getModifierState('CapsLock')) ? 'Caps Lock is on' : ''; } catch (err) {}
+});
+$('loginForm').addEventListener('submit', async function(ev){
+  ev.preventDefault();
+  if ($('loginBtn').disabled) return;
+  var err = $('loginError'); err.textContent = '';
+  $('loginBtn').disabled = true;
+  try {
+    await tryLogin($('tokenInput').value.trim());
+    loginAttempts = 0;
+  } catch (e) {
+    token = '';
+    loginAttempts++;
+    err.textContent = 'Sign-in failed. Please try again.';
+    if (loginAttempts >= 3){
+      var waitSec = Math.min(60, 5 * Math.pow(2, loginAttempts - 3));
+      var until = Date.now() + waitSec * 1000;
+      var tick = function(){
+        var left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+        $('loginBtn').textContent = left > 0 ? ('Wait ' + left + 's') : 'Continue';
+        if (left <= 0){ $('loginBtn').disabled = false; clearInterval(cooldownTimer); cooldownTimer = null; }
+      };
+      tick();
+      cooldownTimer = setInterval(tick, 250);
+      return;
+    }
+    $('loginBtn').disabled = false;
+  }
+});
+$('saveBtn').addEventListener('click', savePrices);
+$('logoutBtn').addEventListener('click', logout);
+$('search').addEventListener('input', applySearch);
+(function init(){
+  var saved = null;
+  try { saved = sessionStorage.getItem('vb-access'); } catch (e) {}
+  if (saved){
+    $('loginBtn').disabled = true;
+    tryLogin(saved).catch(function(){
+      try { sessionStorage.removeItem('vb-access'); } catch (e) {}
+      token = '';
+      $('loginBtn').disabled = false;
+      $('loginError').textContent = 'Sign-in failed. Please try again.';
+    });
+  }
+})();
+</script>
+</body>
+</html>
